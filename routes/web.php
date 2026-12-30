@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Admin\DashboardController;
+use App\Http\Controllers\Admin\InspectionController;
 use App\Http\Controllers\Admin\RentalController;
 use App\Http\Controllers\Admin\VehicleController;
 use App\Http\Controllers\AuthController;
@@ -29,4 +30,7 @@ Route::middleware('auth')->prefix('admin')->name('admin.')->group(function () {
     Route::patch('/rentals/{rental}/fees', [RentalController::class, 'updateFees'])->name('rentals.fees.update');
     Route::post('/rentals/{rental}/complete', [RentalController::class, 'complete'])->name('rentals.complete');
     Route::post('/rentals/{rental}/cancel', [RentalController::class, 'cancel'])->name('rentals.cancel');
+
+    Route::get('/rentals/{rental}/inspection/{type}', [InspectionController::class, 'edit'])->name('inspections.edit');
+    Route::post('/rentals/{rental}/inspection/{type}', [InspectionController::class, 'store'])->name('inspections.store');
 });
